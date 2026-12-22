@@ -1,0 +1,66 @@
+{
+  "retrieved": "2026-12-22",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "sgs-433-1980s.json",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/1980&dataFinal=31/12/1989",
+      "bytes": 4491,
+      "sha256": "132ec09ed672ef51957cc8037f5b5b7fd376f09a4e65bf23802b768f73374dd0"
+    },
+    {
+      "name": "sgs-433-1990s.json",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/1990&dataFinal=31/12/1999",
+      "bytes": 4497,
+      "sha256": "c881ca2856e5a7e11b7eabb8f7203b0f941eda2f222d0e97eb772027efad6781"
+    },
+    {
+      "name": "sgs-433-2000s.json",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2000&dataFinal=31/12/2009",
+      "bytes": 4444,
+      "sha256": "2ba49dbe469df995989ee491afe4d66769626987abead99e34e3e1126167f998"
+    },
+    {
+      "name": "sgs-433-2010s.json",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2010&dataFinal=31/12/2019",
+      "bytes": 4445,
+      "sha256": "6a6286520945ad50f8f04e415aa95c16b1976ccf4c787709a813ec30ae3f07b6"
+    },
+    {
+      "name": "sgs-433-2020s.json",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2020&dataFinal=31/12/2029",
+      "bytes": 3081,
+      "sha256": "d442160b5048d2c9baf80a4ddb82549a896cd11003ec894ce70a42863b53f3f8"
+    },
+    {
+      "name": "sgs-13522-1980s.json",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?formato=json&dataInicial=01/01/1980&dataFinal=31/12/1989",
+      "bytes": 4247,
+      "sha256": "807afd484d82c8eed5b9bd3416ba77f1df18effdf9fcc1428484737cbc30bb91"
+    },
+    {
+      "name": "sgs-13522-1990s.json",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?formato=json&dataInicial=01/01/1990&dataFinal=31/12/1999",
+      "bytes": 4628,
+      "sha256": "ea5f307c5f63c7f90268a753c766a7a5ef6a6d740f89db8e09ba8225cacb1072"
+    },
+    {
+      "name": "sgs-13522-2000s.json",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?formato=json&dataInicial=01/01/2000&dataFinal=31/12/2009",
+      "bytes": 4454,
+      "sha256": "bd19e0f22729d7ba751bb11e4f9f4355fd007067ffb7509760fef56aa3c27ef6"
+    },
+    {
+      "name": "sgs-13522-2010s.json",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?formato=json&dataInicial=01/01/2010&dataFinal=31/12/2019",
+      "bytes": 4445,
+      "sha256": "6b823bb03bba5e5e7f4911dbc8a4fa1f1d871cc5cb3217bfbbf1277a9df06358"
+    },
+    {
+      "name": "sgs-13522-2020s.json",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?formato=json&dataInicial=01/01/2020&dataFinal=31/12/2029",
+      "bytes": 3083,
+      "sha256": "6d718dc19a89b72997d5da161c04f23b11271dd9858eee7e6434d2e4adb35f1e"
+    }
+  ]
+}

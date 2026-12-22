@@ -1,0 +1,7 @@
+currency_code,currency,start_date,end_date,previous_units_per_unit,cruzeiros_of_1980_per_unit
+BRB,Cruzeiro,1970-05-15,1986-02-27,,1
+BRC,Cruzado,1986-02-28,1989-01-15,1000,1000
+BRN,Cruzado novo,1989-01-16,1990-03-15,1000,1000000
+BRE,Cruzeiro,1990-03-16,1993-07-31,1,1000000
+BRR,Cruzeiro real,1993-08-01,1994-06-30,1000,1000000000
+BRL,Real,1994-07-01,,2750,2750000000000

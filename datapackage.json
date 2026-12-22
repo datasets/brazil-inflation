@@ -1,0 +1,662 @@
+{
+  "name": "brazil-inflation",
+  "title": "Brazil Inflation Rate by Month and Year",
+  "description": "Brazil's inflation rate (IPCA) for every month since 1980, with a price index and the currency of the time. Prices rose 82% in March 1990 alone, and have risen about a trillion-fold since the series began.",
+  "keywords": [
+    "brazil inflation rate",
+    "brazil inflation history",
+    "ipca",
+    "ipca historical data",
+    "brazil hyperinflation",
+    "real plan",
+    "brazil cpi",
+    "brazil consumer price index",
+    "inflação brasil"
+  ],
+  "licenses": [
+    {
+      "name": "ODbL-1.0",
+      "title": "Open Data Commons Open Database License (ODbL)",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Banco Central do Brasil, SGS series 433 and 13522 (IPCA, compiled by IBGE)",
+      "path": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2020&dataFinal=31/12/2029"
+    },
+    {
+      "title": "Banco Central do Brasil, Brazilian Monetary System Reforms (currency dates and conversion rates)",
+      "path": "https://www.bcb.gov.br/ingles/museu-espacos/refmone-i.asp?frame=1"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "minRows": 563,
+      "key": "date",
+      "maxKeyLoss": 0,
+      "dateField": "date",
+      "resources": {
+        "data/annual.csv": {
+          "minRows": 46,
+          "key": "year",
+          "dateField": "year"
+        },
+        "data/currencies.csv": {
+          "minRows": 6,
+          "key": "currency_code",
+          "dateField": "start_date"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/monthly.csv",
+      "name": "monthly",
+      "title": "Inflation, price index and currency, one row per month",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM)."
+          },
+          {
+            "name": "monthly_change",
+            "type": "number",
+            "description": "Change in consumer prices on the previous month, %."
+          },
+          {
+            "name": "annual_change",
+            "type": "number",
+            "description": "Change in consumer prices on the same month a year earlier, %. Blank before December 1980."
+          },
+          {
+            "name": "index",
+            "type": "number",
+            "description": "Price level, December 1993 = 100, chained here from the monthly changes.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "currency",
+            "type": "string",
+            "description": "Currency in use for most of the month.",
+            "constraints": {
+              "enum": [
+                "Cruzeiro",
+                "Cruzado",
+                "Cruzado novo",
+                "Cruzeiro real",
+                "Real"
+              ]
+            }
+          },
+          {
+            "name": "currency_code",
+            "type": "string",
+            "description": "ISO 4217 code of that currency; tells the two cruzeiros apart (BRB until 1986, BRE from 1990).",
+            "constraints": {
+              "enum": [
+                "BRB",
+                "BRC",
+                "BRN",
+                "BRE",
+                "BRR",
+                "BRL"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/annual.csv",
+      "name": "annual",
+      "title": "Inflation by calendar year, one row per complete year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "annual_change",
+            "type": "number",
+            "description": "Change in consumer prices from December of the year before to December, %."
+          },
+          {
+            "name": "highest_monthly_change",
+            "type": "number",
+            "description": "Largest monthly change in the year, %."
+          },
+          {
+            "name": "highest_month",
+            "type": "yearmonth",
+            "description": "Month of that change (YYYY-MM); the earlier one if two tie."
+          },
+          {
+            "name": "december_index",
+            "type": "number",
+            "description": "Price level in December, December 1993 = 100.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "december_currency",
+            "type": "string",
+            "description": "Currency in use in December.",
+            "constraints": {
+              "enum": [
+                "Cruzeiro",
+                "Cruzado",
+                "Cruzado novo",
+                "Cruzeiro real",
+                "Real"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/currencies.csv",
+      "name": "currencies",
+      "title": "Currencies of Brazil since 1980 and how they were exchanged",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "currency_code"
+        ],
+        "fields": [
+          {
+            "name": "currency_code",
+            "type": "string",
+            "description": "ISO 4217 code.",
+            "constraints": {
+              "enum": [
+                "BRB",
+                "BRC",
+                "BRN",
+                "BRE",
+                "BRR",
+                "BRL"
+              ]
+            }
+          },
+          {
+            "name": "currency",
+            "type": "string",
+            "description": "Name of the currency.",
+            "constraints": {
+              "enum": [
+                "Cruzeiro",
+                "Cruzado",
+                "Cruzado novo",
+                "Cruzeiro real",
+                "Real"
+              ]
+            }
+          },
+          {
+            "name": "start_date",
+            "type": "date",
+            "description": "First day of the currency."
+          },
+          {
+            "name": "end_date",
+            "type": "date",
+            "description": "Last day before the next currency. Blank for the real, still in use."
+          },
+          {
+            "name": "previous_units_per_unit",
+            "type": "integer",
+            "description": "Units of the previous currency exchanged for one unit of this one. Blank for the first row."
+          },
+          {
+            "name": "cruzeiros_of_1980_per_unit",
+            "type": "integer",
+            "description": "Cruzeiros of 1980 that one unit of this currency replaced, all the exchanges combined.",
+            "constraints": {
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "annual-inflation",
+      "title": "Brazil's inflation fell from 4,900% to 33% in the real's first year",
+      "description": "Change in consumer prices over 12 months, %, on a log scale: each gridline is ten times the one below. Inflation passed 1,000% in 1989 and peaked at 6,800% in the year to April 1990. The real arrived in July 1994. By the end of 1996 inflation was below 10%, and it has gone above 10% in only three spells since.",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "filter": "datum.annual_change != null && datum.annual_change !== '' && toNumber(datum.annual_change) > 0"
+          },
+          {
+            "calculate": "datetime(isString(datum.date) ? toDate(slice(datum.date, 0, 7) + '-01') : +datum.date)",
+            "as": "t"
+          },
+          {
+            "calculate": "toNumber(datum.annual_change)",
+            "as": "y"
+          },
+          {
+            "calculate": "utcFormat(datum.t, '%B %Y')",
+            "as": "month"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "y",
+                "as": "top"
+              },
+              {
+                "op": "max",
+                "field": "t",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "t",
+            "type": "temporal",
+            "title": null,
+            "scale": {
+              "type": "utc"
+            },
+            "axis": {
+              "format": "%Y",
+              "tickCount": 10,
+              "grid": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "datum.currency_code === 'BRL'"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "min",
+                    "field": "t",
+                    "as": "t"
+                  }
+                ]
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "rule",
+                  "color": "#8b929d",
+                  "strokeDash": [
+                    4,
+                    3
+                  ]
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "left",
+                  "dx": 6,
+                  "baseline": "top",
+                  "dy": 4,
+                  "color": "#4b5563",
+                  "fontSize": 12,
+                  "text": "Real introduced, July 1994"
+                },
+                "encoding": {
+                  "y": {
+                    "value": 0
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 2
+            },
+            "encoding": {
+              "y": {
+                "field": "y",
+                "type": "quantitative",
+                "title": "Inflation over 12 months, % (log scale)",
+                "scale": {
+                  "type": "log"
+                },
+                "axis": {
+                  "values": [
+                    1,
+                    10,
+                    100,
+                    1000,
+                    10000
+                  ],
+                  "format": ",d"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "month",
+                  "title": "Month"
+                },
+                {
+                  "field": "y",
+                  "title": "Inflation over 12 months (%)",
+                  "format": ",.2f"
+                },
+                {
+                  "field": "currency",
+                  "title": "Currency"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.y === datum.top"
+              },
+              {
+                "calculate": "format(datum.y, ',.0f') + '%, ' + datum.month",
+                "as": "lab"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 45,
+                  "color": "#111827",
+                  "opacity": 1
+                },
+                "encoding": {
+                  "y": {
+                    "field": "y",
+                    "type": "quantitative"
+                  }
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "right",
+                  "dx": -8,
+                  "dy": -6,
+                  "color": "#111827",
+                  "fontSize": 12
+                },
+                "encoding": {
+                  "y": {
+                    "field": "y",
+                    "type": "quantitative"
+                  },
+                  "text": {
+                    "field": "lab"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.t >= datum.last"
+              },
+              {
+                "calculate": "[format(datum.y, '.1f') + '%', utcFormat(datum.t, '%b %Y')]",
+                "as": "lab"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 45,
+                  "color": "#111827",
+                  "opacity": 1
+                },
+                "encoding": {
+                  "y": {
+                    "field": "y",
+                    "type": "quantitative"
+                  }
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "right",
+                  "dx": 4,
+                  "dy": -30,
+                  "color": "#111827",
+                  "fontSize": 12
+                },
+                "encoding": {
+                  "y": {
+                    "field": "y",
+                    "type": "quantitative"
+                  },
+                  "text": {
+                    "field": "lab"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "monthly-inflation-and-currencies",
+      "title": "It took Brazil five new currencies in eight years to end hyperinflation",
+      "description": "Rise in consumer prices each month, %, 1985 to 1996, with a line where each new currency came in. Prices rose 82% in March 1990 alone. The cruzado of 1986 came with a price freeze, but inflation was back in double digits by December. When the real arrived in July 1994, the monthly rise went from 47% in June to under 2% in August.",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "datetime(isString(datum.date) ? toDate(slice(datum.date, 0, 7) + '-01') : +datum.date)",
+            "as": "t"
+          },
+          {
+            "filter": "utcyear(datum.t) >= 1985 && utcyear(datum.t) <= 1996"
+          },
+          {
+            "calculate": "toNumber(datum.monthly_change)",
+            "as": "y"
+          },
+          {
+            "calculate": "utcFormat(datum.t, '%B %Y')",
+            "as": "month"
+          },
+          {
+            "calculate": "datum.currency_code === 'BRL' ? 'In reais' : 'In earlier currencies'",
+            "as": "era"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "t",
+            "type": "temporal",
+            "title": null,
+            "scale": {
+              "type": "utc"
+            },
+            "axis": {
+              "format": "%Y",
+              "tickCount": 12,
+              "grid": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "width": {
+                "band": 0.8
+              },
+              "color": "#8b929d"
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "temporal",
+                "title": null,
+                "scale": {
+                  "type": "utc"
+                },
+                "axis": {
+                  "format": "%Y",
+                  "tickCount": 12,
+                  "grid": false
+                },
+                "timeUnit": "utcyearmonth"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative",
+                "title": "Price rise in the month, %",
+                "axis": {
+                  "grid": true,
+                  "tickCount": 5
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.currency_code === 'BRL'",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "month",
+                  "title": "Month"
+                },
+                {
+                  "field": "y",
+                  "title": "Price rise in the month (%)",
+                  "format": ",.2f"
+                },
+                {
+                  "field": "currency",
+                  "title": "Currency"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "aggregate": [
+                  {
+                    "op": "min",
+                    "field": "t",
+                    "as": "t"
+                  },
+                  {
+                    "op": "min",
+                    "field": "currency",
+                    "as": "currency"
+                  }
+                ],
+                "groupby": [
+                  "currency_code"
+                ]
+              },
+              {
+                "filter": "datum.currency_code !== 'BRB'"
+              },
+              {
+                "calculate": "split(datum.currency, ' ')",
+                "as": "lab"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "rule",
+                  "color": "#111827",
+                  "strokeDash": [
+                    4,
+                    3
+                  ],
+                  "opacity": 0.7
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "left",
+                  "dx": 4,
+                  "baseline": "top",
+                  "dy": 2,
+                  "color": "#111827",
+                  "fontSize": 12
+                },
+                "encoding": {
+                  "y": {
+                    "value": 0
+                  },
+                  "text": {
+                    "field": "lab"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
