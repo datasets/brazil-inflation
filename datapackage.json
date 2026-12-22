@@ -400,7 +400,7 @@
                 "filter": "datum.y === datum.top"
               },
               {
-                "calculate": "format(datum.y, ',.0f') + '%, ' + datum.month",
+                "calculate": "format(round(datum.y/100)*100, ',.0f') + '%, ' + datum.month",
                 "as": "lab"
               }
             ],

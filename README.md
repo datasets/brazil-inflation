@@ -1,4 +1,4 @@
-Prices in Brazil rose 82% in a single month, March 1990, and 6,800% in the year to April 1990. The real, launched in July 1994, ended that: inflation over 12 months fell from 4,900% to 33% in its first year, and stood at 4.8% in November 2026. This dataset gives the official inflation rate (IPCA) for every month since January 1980, by month and over 12 months, with a price index and the currency people were using at the time.
+Prices in Brazil rose 82% in a single month, March 1990, and 6,800% in the year to April 1990. The Real Plan, which brought in a new currency in July 1994, ended that: inflation over 12 months fell from 4,900% to 33% in its first year, and stood at 4.8% in November 2026. This dataset gives the official inflation rate (the IPCA, or broad consumer price index) for every month since January 1980, by month and over 12 months, with a price index and the currency people were using at the time.
 
 Updated monthly, after the new figure comes out around the 10th (see Upkeep).
 
@@ -7,8 +7,8 @@ Updated monthly, after the new figure comes out around the 10th (see Upkeep).
 - **Prices are a trillion times higher.** What cost 1 cruzeiro at the end of 1979 would cost about a trillion cruzeiros today. Brazil changed currency five times on the way, and one real stands for 2.75 trillion of those cruzeiros.
 - **At the worst, prices doubled in five weeks.** That was the pace of March 1990.
 - **Four of the five new currencies did not last.** The cruzado came in on 28 February 1986 with a [price freeze](https://bfi.uchicago.edu/wp-content/uploads/2019/03/The-Case-of-Brazil.pdf), and prices were rising 12% a month by December. Three more followed, and the last of them, the cruzeiro real, survived 11 months.
-- **The real worked almost at once.** Prices rose 47% in June 1994, 7% in July and 2% in August. They have risen about ninefold in the 32 years since; in the six months before the real they had risen almost as much.
-- **Double digits have come back three times since 1996.** Inflation over 12 months reached 17% in May 2003, 11% in January 2016 and 12% in April 2022. The low was 1.7%, in 1998.
+- **The Real Plan worked almost at once.** Prices rose 47% in June 1994, 7% in July and 2% in August. They have risen about ninefold in the 32 years since; in the six months before the real they had risen almost as much.
+- **Double digits have come back three times since 1996.** Inflation over 12 months reached 17% in May 2003, 11% in January 2016 and 12% in April 2022. The low was 1.7%, at the turn of 1999.
 
 ## Data
 
