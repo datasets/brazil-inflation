@@ -400,7 +400,7 @@
                 "filter": "datum.y === datum.top"
               },
               {
-                "calculate": "format(round(datum.y/100)*100, ',.0f') + '%, ' + datum.month",
+                "calculate": "[format(round(datum.y/100)*100, ',.0f') + '%', datum.month]",
                 "as": "lab"
               }
             ],
@@ -425,7 +425,7 @@
                   "type": "text",
                   "align": "right",
                   "dx": -8,
-                  "dy": -6,
+                  "dy": -2,
                   "color": "#111827",
                   "fontSize": 12
                 },
@@ -470,9 +470,9 @@
               {
                 "mark": {
                   "type": "text",
-                  "align": "right",
-                  "dx": 4,
-                  "dy": -30,
+                  "align": "left",
+                  "dx": 7,
+                  "dy": -6,
                   "color": "#111827",
                   "fontSize": 12
                 },
